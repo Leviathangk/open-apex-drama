@@ -65,7 +65,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "docs(readme): 更新贡献者头像列表"
+          # [skip ci]：只改 README，不必为 bot PR 跑一整套 Flutter CI
+          #（实测该 PR 的 CI 会无 job 直接失败，留红痕）
+          git commit -m "docs(readme): 更新贡献者头像列表 [skip ci]"
           branch="chore/update-contributors"
           # 每次运行都基于最新 master，与上次未合并的分支必然分叉；
           # 这是 bot 专用分支，直接强推覆盖
