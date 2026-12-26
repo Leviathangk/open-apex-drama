@@ -67,7 +67,9 @@ jobs:
           git add README.md
           git commit -m "docs(readme): 更新贡献者头像列表"
           branch="chore/update-contributors"
-          git push origin "HEAD:$branch"
+          # 每次运行都基于最新 master，与上次未合并的分支必然分叉；
+          # 这是 bot 专用分支，直接强推覆盖
+          git push --force origin "HEAD:$branch"
           if gh pr view "$branch" >/dev/null 2>&1; then
             echo "已更新已有 PR 分支"
           else
